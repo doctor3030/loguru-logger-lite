@@ -1,5 +1,5 @@
 from loguru import logger
-from kafka import KafkaProducer
+from kafka import DefaultSerializer, KafkaProducer
 import pydantic
 import sys
 import enum
@@ -72,8 +72,7 @@ class Sink(pydantic.BaseModel):
     opts: Union[BaseSinkOptions, KafkaSinkOptions, FileSinkOptions]
     sink: Optional[Union[TextIO, Callable[[Message], None], Handler, Callable[[Message], Awaitable[None]], str]] = None
 
-    class Config:
-        arbitrary_types_allowed = True
+    model_config = pydantic.ConfigDict(arbitrary_types_allowed=True)
 
 
 class Logger:
@@ -100,7 +99,7 @@ class Logger:
     def _get_producer(bootstrap_servers: List[str], producer_config: Dict = None):
         config = {
             'bootstrap_servers': bootstrap_servers,
-            'value_serializer': lambda x: x,
+            'value_serializer': DefaultSerializer(),
         }
         if producer_config:
             for key in producer_config.keys():

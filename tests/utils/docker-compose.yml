@@ -1,17 +1,11 @@
-version: "3"
-
 services:
   zookeeper:
     image: wurstmeister/zookeeper:latest
-    ports:
-      - "${ZOOKEEPER_PORT}:${ZOOKEEPER_PORT}"
     network_mode: "host"
   kafka:
     image: wurstmeister/kafka:latest
-    ports:
-      - "${KAFKA_PORT_EXTERNAL}:${KAFKA_PORT_EXTERNAL}"
     volumes:
-      - "${PWD}/temp/kafka:/kafka"
+      - "./temp/kafka:/kafka"
     environment:
       - KAFKA_ZOOKEEPER_CONNECT=127.0.0.1:${ZOOKEEPER_PORT}
       - KAFKA_LISTENERS=INTERNAL://:${KAFKA_PORT_INTERNAL},EXTERNAL://127.0.0.1:${KAFKA_PORT_EXTERNAL}
@@ -26,5 +20,4 @@ services:
     network_mode: "host"
     depends_on:
       - zookeeper
-
 

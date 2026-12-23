@@ -9,7 +9,7 @@ README = (ROOOT / "README.md").read_text()
 
 setup(
     name='loguru_logger_lite',
-    version="0.0.9",
+    version="0.1.0",
     author="Dmitry Amanov",
     author_email="",
     description="Simple loguru_logger_lite built on top of loguru to make a quick setup for basic logging",
@@ -18,14 +18,13 @@ setup(
     url="https://github.com/doctor3030/loguru-logger-lite",
     license="MIT",
     classifiers=[
-        "License :: OSI Approved :: MIT License",
         "Programming Language :: Python :: 3",
     ],
     packages=find_packages(),
-    python_requires=">=3.8",
+    python_requires=">=3.10",
     install_requires=[
-        "pydantic~=2.11.0",
-        "loguru~=0.7.3",
-        "kafka-python~=2.0.6"
+        "pydantic~=2.14.4",
+        "loguru~=0.8.0",
+        "kafka-python~=3.0.13"
     ]
 )
